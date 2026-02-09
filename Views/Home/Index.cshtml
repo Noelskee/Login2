@@ -1,0 +1,146 @@
+﻿@model Login.Controllers.IndexViewModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+<div class="login-page-wrapper">
+    <div class="logincontainer @(TempData["ShowRegister"] != null ? "active" : "")">
+
+        <!-- Login Form -->
+        <div class="form-box login">
+            <form method="post" asp-controller="Home" asp-action="Login" id="loginForm">
+                <h1>Login</h1>
+
+                @if (Model.SuccessMessage != null)
+                {
+                    <div class="alert alert-success">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>@Model.SuccessMessage</span>
+                    </div>
+                }
+
+                @if (Model.ErrorMessage != null && TempData["ShowRegister"] == null)
+                {
+                    <div class="alert alert-danger">
+                        <i class="fa-solid fa-exclamation-circle"></i>
+                        <span>@Model.ErrorMessage</span>
+                    </div>
+                }
+
+                <div class="input-box">
+                    <input type="text" name="Username" id="loginUsername" placeholder="Username" required />
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" name="Password" id="loginPassword" placeholder="Password" required />
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <div class="forgot-link">
+                    <a href="#">Forget Password?</a>
+                </div>
+
+                <button type="submit" class="btn">
+                    <span class="btn-text">Sign In</span>
+                    <span class="btn-spinner" style="display:none;">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                    </span>
+                </button>
+
+                <p>Or login with social platforms</p>
+
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-google"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-github"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Registration Form -->
+        <div class="form-box register">
+            <form method="post" asp-controller="Home" asp-action="Register" id="registerForm">
+                <img src="~/src/catron.png" alt="Catron Logo" />
+                <h1>Registration</h1>
+
+                @if (Model.ErrorMessage != null && TempData["ShowRegister"] != null)
+                {
+                    <div class="alert alert-danger">
+                        <i class="fa-solid fa-exclamation-circle"></i>
+                        <span>@Model.ErrorMessage</span>
+                    </div>
+                }
+
+                <div class="input-box">
+                    <input type="text" name="Username" id="registerUsername" placeholder="Username" required />
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="input-box">
+                    <input type="email" name="Email" id="registerEmail" placeholder="Email" required />
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+
+                <div class="input-box">
+                    <input type="text" name="FirstName" id="registerFirstName" placeholder="First Name (Optional)" />
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="input-box">
+                    <input type="text" name="LastName" id="registerLastName" placeholder="Last Name (Optional)" />
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" name="Password" id="registerPassword" placeholder="Password" required />
+                    <i class="fa-solid fa-lock"></i>
+                    <small class="password-hint text-muted">Min 6 chars, 1 uppercase, 1 lowercase, 1 number, 1 special char</small>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" name="ConfirmPassword" id="registerConfirmPassword" placeholder="Confirm Password" required />
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <button type="submit" class="btn">
+                    <span class="btn-text">Register</span>
+                    <span class="btn-spinner" style="display:none;">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                    </span>
+                </button>
+
+                <p>Or register with social platforms</p>
+
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-google"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-github"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Toggle Panel -->
+        <div class="toggle-box">
+            <div class="toggle-panel toggle-left">
+                <h1>Hello, Welcome!</h1>
+                <p>Don't have an Account?</p>
+                <button class="btn register-btn" type="button">Register</button>
+            </div>
+            <div class="toggle-panel toggle-right">
+                <h1>Welcome Back!</h1>
+                <p>Already have an Account?</p>
+                <button class="btn login-btn" type="button">Login</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/login.js" asp-append-version="true"></script>
+}
